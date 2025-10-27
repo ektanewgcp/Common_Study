@@ -1,0 +1,28 @@
+Rate Limiting
+
+Error 429:	Too many requests
+		Sent by Rate limiter when reqs are more than the limit.
+
+Controls rate of traffic sent by system or user
+	
+It has algos:-
+1.	Token Bucket Algo: There is a Bucket, that contains tokens
+	Each request or user would select a token and send request to server.
+	Requests will be accepted as long as tokens are available.
+
+
+2.	Leaky Bucket Algo: User request are submitted in a bucket.
+	The hole in the bucket allows processing of request at a controlled rate.
+	The bucket accepts request at a fixed capcity
+	Uses FIFO to process request
+
+3.	Fixed Window Counter Algo:	Timeline is divided into windows of time duration.
+	Requests are accepted as per limit set for req/sec for each window. New req will be accepted in new window
+
+	Con:	Req processing at edge of window could go beyond the processing capacity 
+
+4.	Sliding window log algo:	Log is maintained for requests and entry is made.
+	The window is sliden over time and request are entered in log along with timestamps.
+	So that limited request are as per capacity can be processed.When window slides the request for excluded time are omitted from the log.
+
+5.	Sliding window counter Algo:It has a fixed window. Also sliding window above it that allows valid calculation of req/sec as per capacity	

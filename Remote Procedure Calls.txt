@@ -1,0 +1,21 @@
+Remote Procedure Calls
+
+Client sends request to Server 
+Server doe sthe work and returns to client
+It is done over internet
+
+1.	Client
+2.	Client Stub--Client manager: packs client message
+3.	RPC runtime
+4.	Server Stub
+5.	Server
+
+1.	Client makes RPC call
+2.	Request goes to client stub(local OS/kernel)--does the packing 
+3.	Request is recd by remote kernel pr network kernel/OS
+4.	Request goes to Server stub-unpacks the request
+5.	Request recd by Server
+
+Same way response from server is sent back to client
+
+Comm bw local kernel and Network kernel is over NW

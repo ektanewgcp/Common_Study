@@ -1,0 +1,25 @@
+Sharding Vs Partioning
+
+Sharding is on DB//it is on separate machines
+Partition is on data//it could be on same M/C or different M/C
+
+Data present in 1 Partition is unique
+
+
+Partitions are grouped together in 1 Shard
+OR
+1 Shard can have multiple partitions.
+Shard No. is the identification in which partition data is present
+
+Partition(depends on use case, access pattern)
+	Horizontal 
+	Vertical
+
+
+Adv of Sharding
+	Handle large reads and writes
+	Increase storage capacity
+	HA
+Disadv
+	Operationally Complex
+	Cross shard queries are complex

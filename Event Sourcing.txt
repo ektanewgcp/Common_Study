@@ -1,0 +1,31 @@
+Event Sourcing
+
+Event:	Any CRUD Operation is an event.
+	When there are multiple events, the DB is locked for events and bottle neck problem occurs
+	Second problem is state management,
+		User uploads video in Storage, DB updates the 			state of video- RAW
+		Video will be processed after sometime
+		State of Video will be updated in DB.
+		Now when video state is to be updated if DB is 			busy, state of DB wont be updated, and wrong 			information reflects in Db
+		There is no way to track the error.
+
+So event sourcing(take event as the source of truth) comes into picture.
+
+ Here update is not done in DB.
+	Event Log is created that works in append only log.
+	Each log contains timestamp.
+	You have Audit trail that can be replayed.
+	
+	Hydration: Using events it reconstructs the state.
+		It reads the logs one by one and provides final state.
+
+	There could be another problem that multiple workers working for sequence of events, one of the server could be faulty and this could cause event handling mismatch between workers.
+Although it can be resolved by logs collected.
+
+But another concept
+	Consumer Groups and Topic Partition(Used in KAFKA)
+Is followed, that means tasks as performed by particular consumers only. Basically work is divided between consumers.
+
+
+Event Sourcing is used with CQRS Pattren
+

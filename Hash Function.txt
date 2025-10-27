@@ -1,0 +1,20 @@
+Hash Function:
+	Decides in which partition we need to keep data
+	Always Deterministic- always generates same OP for same IP
+	Acts as a Load balancer for DB partition
+	id % num of partitions
+
+
+When number of partitions scale up due to increase in traffic.
+Or if number of partitions are reduced
+So Hash function will change.
+
+Consistent Hashing
+	Servers are placed in a ring
+	Data is placed in clockwise near server
+	Adding and removing server is easy 
+	Only data placed between 2 locations is to be moved to next available server.
+	Virtual Nodes are placed in case servers are not placed equidistant in the ring.
+	Virtual nodes represent the actual node and data pushed is same as data pushed to actual node
+	Affected data is the data between the server added and anticlockwise nearest server(already present)
+	

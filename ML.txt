@@ -1,0 +1,479 @@
+1. Task: Regression / Classification / USV
+These are types of machine learning tasks — basically, what kind of problem you’re trying to solve.
+
+🟦 Regression
+Goal: Predict a number (continuous value).
+
+Examples:
+Predicting house prices based on size and location.
+Estimating temperature tomorrow.
+Output: A number (e.g. 250,000 or 23.5°C)
+
+🟩 Classification
+Goal: Predict a category (label).
+
+Examples:
+
+Spam vs. Not Spam (2 classes → binary classification)
+Identifying animals in pictures (dog, cat, bird → multi-class classification)
+Output: A label (e.g. “spam” or “not spam”)
+
+🟨 USV (Unsupervised Learning / Unlabeled Sample Variation)
+Goal: Discover patterns or groups in data without labels.
+
+Examples:
+Grouping customers by shopping habits (clustering)
+Reducing the number of features while keeping key info (dimensionality reduction)
+Output: Groups, clusters, or patterns — not specific predictions.
+
+
+🔹 Example Workflow
+
+1	Data Collection
+2	Data Preprocessing (handle missing data, encode categorical variables, scale features)
+3	Split Dataset (train/test)
+4	Train Model (fit chosen algorithm)
+5	Evaluate Performance
+		Accuracy
+		Precision, Recall, F1-score
+		Confusion Matrix
+		ROC-AUC curve
+
+Approach: Depends on the task selected
+
+This means the method you choose (the algorithm, data preprocessing, evaluation metrics, etc.) will change depending on whether you’re doing regression, classification, or unsupervised learning.
+
+| Task Type          | Output Type        | Example Use Case                         | Common Algorithms                          |
+| ------------------ | ------------------ | ---------------------------------------- | ------------------------------------------ |
+| Regression         | Continuous number  | Predict prices, age, temperature         | Linear Regression, Random Forest Regressor |
+| Classification     | Categorical label  | Spam detection, disease diagnosis        | Logistic Regression, SVM, Decision Tree    |
+| Unsupervised (USV) | Groups or patterns | Customer segmentation, anomaly detection | K-Means, PCA, DBSCAN                       |
+
+
+🔹 Regression Algorithms (Prediction of continuous values)
+
+1.	Linear Regression ✅ (done)
+2.	Multiple Linear Regression
+3.	Polynomial Regression
+4.	Regularized Regression (Ridge, Lasso)
+5.	Decision Tree Regressor
+6.	Random Forest Regressor
+7.	Gradient Boosting / XGBoost Regressor
+8.	Support Vector Regression (SVR)
+9.	Neural Network Regressor (optional advanced)
+
+🔹 Classification Algorithms (Prediction of categories)
+
+1.	Logistic Regression
+2.	K-Nearest Neighbors (KNN)
+3.	Decision Tree Classifier
+4.	Random Forest Classifier
+5.	Naive Bayes
+6.	Support Vector Machine (SVM)
+7.	Gradient Boosting / XGBoost Classifier
+8.	Neural Network Classifier
+
+🔹 Unsupervised Learning (Discover patterns without labels)
+
+1.	K-Means Clustering
+2.	Hierarchical Clustering
+3.	DBSCAN
+4.	PCA (Principal Component Analysis)
+5.	t-SNE / UMAP (for visualization)
+6.	Association Rule Mining (Apriori, FP-Growth)
+
+1.	What is Linear Regression?
+
+Linear Regression is used when you want to predict a continuous value (a number).
+It assumes there’s a linear (straight-line) relationship between input variables (X) and output variable (y).
+
+📈 Equation of a line:
+
+y=mx+b
+
+Where:
+
+y → predicted output (e.g., price)
+
+x → input feature (e.g., area)
+
+m → slope of the line (how much y changes for one unit change in x)
+
+b → intercept (value of y when x = 0)
+
+
+How It Works (Intuition)
+
+Linear Regression tries to find the best-fitting line through your data.
+
+It does this by minimizing the error between the predicted and actual values.
+
+That error is called the residual:
+
+Error=𝑦 actual−𝑦 predicted 
+
+
+The model finds the line that minimizes the Mean Squared Error (MSE):
+
+𝑀
+𝑆
+𝐸
+=
+1
+𝑛
+∑
+(
+𝑦
+actual
+−
+𝑦
+predicted
+)
+2
+MSE=
+n
+1
+	​
+When to Use Linear Regression
+
+✅ When your target variable is continuous (e.g., prices, sales, temperature).
+✅ When the relationship between input(s) and output is roughly linear.
+✅ When features are independent and not too highly correlated.Algos
+
+Evaluating the Model
+
+To check how good the model is, use metrics such as:
+	R² (R-squared): How much variance in y is explained by X (1 = perfect fit).
+	MSE / RMSE: How far predictions are from actual values.
+
+
+What is Multiple Linear Regression?
+
+Multiple Linear Regression (MLR) is used when you want to predict a continuous value (like price, salary, etc.) but based on two or more input variables instead of just one.
+
+👉 In short:
+It’s like Linear Regression, but with multiple features.
+
+Example
+
+You want to predict house price based on:
+Area (sqft)
+Number of bedrooms
+Age of the house
+
+The relationship can be written as:
+
+𝑦=𝑏0+𝑏1𝑥1+𝑏2𝑥2+𝑏3𝑥3
+y: Target variable (house price)
+x1, x2, x3---input variables
+b0--intercept
+b1,b2,b3---coefficents(how much y changes per unit change in each x)
+
+How It Works (Intuition)
+
+The model finds the best-fitting plane (or hyperplane) in multi-dimensional space that minimizes prediction errors.
+
+In simple linear regression, we draw a line through 2D data.
+In multiple regression, it becomes a plane (3D or higher).
+
+The algorithm adjusts all coefficients (b0,b1,b2,b3),...) to minimize the Mean Squared Error (MSE):
+
+
+⚙️ 3️⃣ When to Use MLR
+
+✅ You want to predict a continuous target variable.
+✅ You have more than one feature that might influence the target.
+✅ The relationship between features and target is roughly linear.
+
+3.	What is Polynomial Regression?
+
+Polynomial Regression is a form of Linear Regression that allows you to fit curved (non-linear) data
+
+When to Use Polynomial Regression
+
+✅ The relationship between input and output is non-linear.
+✅ You notice a curve in your scatter plot.
+✅ You still want a simple, interpretable model (not a neural network).
+
+
+Evaluating the Model
+
+You can use the same metrics as Linear Regression:
+	R² Score
+	Mean Squared Error (MSE)
+
+4.	Regularized Regression Overview
+
+Regularization adds a penalty term to the Linear Regression loss function.
+
+What is Regularization?
+
+When your model becomes too complex (e.g., too many features or high-degree polynomial terms),
+it may fit the training data too well — even the noise — and perform badly on new data.
+
+That’s called Overfitting 😬.
+Regularization helps by penalizing large coefficients, forcing the model to stay simpler and more general.
+
+Ridge Regression (L2 Regularization)
+In Ridge Regression, the penalty is the sum of squared coefficients:
+
+
+What it does:
+Shrinks large coefficients but never makes them exactly zero.
+Keeps all features, just reduces their influence.
+
+Lasso Regression (L1 Regularization)
+In Lasso Regression, the penalty is the sum of absolute values of coefficients:
+
+| Feature      | Ridge                 | Lasso                |
+| ------------ | --------------------- | -------------------- |
+| Penalty Type | L2 (squares)          | L1 (absolute values) |
+| Coefficients | Shrinks but keeps all | Some become zero     |
+| Use Case     | Multicollinearity     | Feature selection    |
+| Output       | Dense model           | Sparse model         |
+
+
+Extension: Elastic Net
+
+A hybrid that combines both Ridge and Lasso penalties:
+
+| Concept    | Description                                    |
+| ---------- | ---------------------------------------------- |
+| Ridge      | Shrinks coefficients (L2 penalty)              |
+| Lasso      | Shrinks some to zero (L1 penalty)              |
+| ElasticNet | Mix of Ridge + Lasso                           |
+| Goal       | Prevent overfitting and improve generalization |
+| Tuning     | Use Cross-Validation to pick the best α        |
+
+
+5.	Decision Tree Regressor
+
+A Decision Tree Regressor is a model that predicts a continuous value by splitting the dataset into smaller and smaller groups based on feature values.
+
+When to Use Decision Tree Regression
+
+✅ When data shows non-linear relationships.
+✅ When you want an easy-to-interpret model.
+
+Key Concept: Split Quality
+At each step, the algorithm chooses the best split by minimizing Mean Squared Error (MSE):
+After a split, it calculates the weighted average MSE of the child nodes.
+The split with the lowest total MSE is selected
+
+6.	Random Forest Regression
+	Instead of trusting one tree, Random Forest builds many trees, each on slightly different data, and averages their predictions.
+	
+The Approach is:
+	i.	Bootstrapping (Random Sampling with Replacement)
+
+What it means:
+When building each tree in a Random Forest, the algorithm does not use the entire dataset. Instead, it randomly selects samples from the dataset, and importantly, sampling is done with replacement.
+
+With replacement: Some rows can be picked multiple times, and some may not be picked at all.
+Each tree ends up with a slightly different training set.
+
+Why it matters:
+
+Makes each tree different → reduces correlation between trees.
+Helps prevent overfitting, because no single tree sees the entire dataset perfectly.
+
+Example:
+Original dataset (5 samples):
+
+| Sample | Feature X | Target Y |
+| ------ | --------- | -------- |
+| 1      | 2         | 10       |
+| 2      | 3         | 15       |
+| 3      | 5         | 25       |
+| 4      | 7         | 35       |
+| 5      | 9         | 45       |
+
+A bootstrap sample for Tree 1 might be:
+[Sample 1, Sample 3, Sample 4, Sample 3, Sample 5]
+
+Notice:
+
+Sample 3 appears twice.
+
+Sample 2 is missing.
+
+Each tree sees a different perspective of the data.
+
+ii.	Random Feature Selection
+
+If one feature is extremely strong, all trees in a normal decision tree ensemble would pick it first → trees become similar.
+Random feature selection ensures trees are different, making the ensemble stronger when averaged.
+
+Example:
+
+Dataset has features [Area, Bedrooms, Age, Location].
+At one node, instead of considering all 4 features, the algorithm randomly picks 2 features, say [Bedrooms, Age], to find the best split.
+
+
+iii.	Prediction Aggregation
+
+After building all trees, how does the Random Forest make a prediction for a new data point?
+
+A.	Regression:
+Each tree outputs a continuous value (e.g., house price).
+Random Forest averages all tree predictions.
+
+Example:
+Tree1 predicts: 280k
+Tree2 predicts: 300k
+Tree3 predicts: 310k
+
+Final Value is the Average of above 3 values
+
+B.	Classification:
+
+Each tree outputs a class label (e.g., “Yes” or “No”).
+Random Forest picks the majority vote (the most common class among trees).
+
+Example:
+
+Tree1: Yes
+Tree2: Yes
+Tree3: No
+
+Random Forest prediction: Yes (2 out of 3 voted Yes)
+
+
+Key Intuition
+
+Bootstrapping: Each tree sees a slightly different dataset → diversity.
+Random feature selection: Each split considers only some features → more diversity.
+Prediction aggregation: Averaging or voting → reduces errors and overfitting.
+
+Think of Random Forest like a committee of experts:
+
+Each expert sees slightly different data and pays attention to slightly different factors.
+Combining their opinions gives a more accurate and stable decision than trusting any single expert.
+//
+An ensemble method is a machine learning technique that combines multiple models to solve a problem and improve performance, rather than relying on a single model. The idea is that a group of models working together can produce more accurate, robust, and stable predictions than any individual model.
+//
+
+
+6.	Gradient Boosting Regression
+Gradient Boosting is an ensemble method, but unlike Random Forest:
+Random Forest builds trees independently and averages them.
+Gradient Boosting builds trees sequentially, where each new tree learns from the errors of the previous trees.
+
+📘 In simple terms:
+“Each new tree tries to fix the mistakes of the previous trees.”
+
+| Aspect        | Random Forest     | Gradient Boosting                                       |
+| ------------- | ----------------- | ------------------------------------------------------- |
+| Tree building | Independently     | Sequentially (each fixes previous errors)               |
+| Prediction    | Average of trees  | Sum of trees                                            |
+| Bias          | Low               | Low (can reduce bias more effectively)                  |
+| Overfitting   | Less prone        | Can overfit if too many trees or learning rate too high |
+| Speed         | Faster (parallel) | Slower (sequential)                                     |
+
+
+7.	What is XGBoost?
+
+XGBoost (Extreme Gradient Boosting) is an optimized and faster version of Gradient Boosting with:
+Built-in regularization to prevent overfitting
+Parallel tree building
+Handling missing data automatically
+Highly efficient for large datasets 
+
+✅ Advantages
+
+Often more accurate than Random Forest
+Can handle non-linear relationships and feature interactions
+Supports regularization → reduces overfitting
+Handles missing data efficiently
+
+⚠️ Disadvantages
+
+Slower to train (sequential trees)
+Many hyperparameters to tune → can be complex
+Harder to interpret than a single tree
+
+8.	Support Vector Regression (SVR)
+
+SVR is designed to predict continuous numerical values rather than discrete classes.
+SVR tries to find a function f(x) that approximates the target values with a certain level of tolerance. Unlike ordinary regression that minimizes error, SVR aims to fit the data within a margin of tolerance (ε), called the epsilon-insensitive tube. Errors inside this tube are ignored, and only points outside contribute to the loss.
+
+Core Concepts
+
+Epsilon-insensitive tube (ε-tube)
+A margin around the predicted function within which deviations from the actual target are ignored.
+If the predicted value is within ±ε of the true value, it is considered acceptable.
+
+Loss function
+SVR uses ε-insensitive loss, meaning errors inside the ε-tube are ignored.
+The goal is to minimize both the error outside the tube and the complexity (flatness) of the model.
+
+Analogy: Imagine SVR as trying to draw a flat highway (regression line) through a hilly terrain (data points). You allow small deviations (ε-tube), but only the points far from the highway influence the slope and direction of the road.
+
+9.	A Neural Network Regressor is a type of artificial neural network (ANN) used for predicting continuous numerical values, rather than categorical outputs.
+
+How it works
+
+Forward propagation:
+Inputs are passed through the network to produce an output.
+
+Compute loss:
+Loss functions for regression include Mean Squared Error (MSE) or Mean Absolute Error (MAE).
+
+Backpropagation:
+The network adjusts weights using gradient descent to minimize the loss.
+
+Iteration:
+Steps 1–3 are repeated until the network converges to the best solution.
+
+Analogy
+
+Imagine trying to predict a house price based on many factors (size, location, age, etc.). A neural network acts like a team of interconnected “decision units”, each learning a piece of the relationship between the features and the price, and then combining their knowledge to make an accurate prediction.
+
+What is Classification?
+Classification is the task of predicting the category (or class) of a given input based on training data that has known categories.
+
+Example:
+
+Email spam detection → “Spam” or “Not Spam”
+Disease diagnosis → “Positive” or “Negative”
+Image recognition → “Cat”, “Dog”, “Horse”, etc.
+
+| Type                          | Description                                  | Example                          |
+| ----------------------------- | -------------------------------------------- | -------------------------------- |
+| **Binary Classification**     | Two classes only                             | Spam / Not Spam                  |
+| **Multiclass Classification** | More than two classes                        | Cat / Dog / Bird                 |
+| **Multilabel Classification** | Each instance can belong to multiple classes | Movie can be “Action” & “Comedy” |
+
+
+| Algorithm                                  | Type                | Key Idea                                                     | Pros                                | Cons                                        |
+| ------------------------------------------ | ------------------- | ------------------------------------------------------------ | ----------------------------------- | ------------------------------------------- |
+| **Logistic Regression**                    | Linear              | Models probability using the logistic (sigmoid) function     | Simple, interpretable               | Works best for linear boundaries            |
+| **K-Nearest Neighbors (KNN)**              | Non-parametric      | Classifies based on majority vote of k nearest data points   | Simple, no training                 | Slow on large datasets                      |
+| **Decision Tree**                          | Non-linear          | Splits data based on feature values                          | Easy to visualize                   | Can overfit                                 |
+| **Random Forest**                          | Ensemble            | Combines many decision trees                                 | Reduces overfitting, high accuracy  | Less interpretable                          |
+| **Naive Bayes**                            | Probabilistic       | Based on Bayes’ theorem with feature independence assumption | Fast, works well on text data       | Assumes independence (often unrealistic)    |
+| **Support Vector Machine (SVM)**           | Linear / Non-linear | Finds optimal separating hyperplane (can use kernels)        | Effective for high-dimensional data | Computationally expensive on large datasets |
+| **Neural Networks (ANN)**                  | Non-linear          | Layers of neurons learn complex decision boundaries          | Very powerful for large data        | Requires more computation and tuning        |
+| **Gradient Boosting / XGBoost / LightGBM** | Ensemble            | Boosts weak learners to improve accuracy                     | High performance                    | May overfit without tuning                  |
+
+
+🔹 Unsupervised Learning Overview
+🧠 Definition:
+
+Unsupervised learning algorithms analyze and group unlabeled datasets, discovering hidden patterns or intrinsic structures in the data.
+
+📦 Examples:
+
+Customer segmentation
+Market basket analysis
+Dimensionality reduction for visualization
+Anomaly detection
+
+| Technique                   | Category                 | Purpose                                  | Key Use Case                         |
+| --------------------------- | ------------------------ | ---------------------------------------- | ------------------------------------ |
+| **K-Means**                 | Clustering               | Partition data into K groups             | Customer segmentation                |
+| **Hierarchical Clustering** | Clustering               | Build tree-like cluster structure        | Gene classification                  |
+| **DBSCAN**                  | Clustering               | Find clusters of arbitrary shape         | Anomaly detection                    |
+| **PCA**                     | Dimensionality Reduction | Reduce features while retaining variance | Preprocessing, visualization         |
+| **t-SNE / UMAP**            | Dimensionality Reduction | Visualize high-dimensional data          | Image / text embedding visualization |
+| **Apriori / FP-Growth**     | Association Rule Mining  | Discover item co-occurrence patterns     | Market basket analysis               |
