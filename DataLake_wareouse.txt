@@ -1,0 +1,107 @@
+Data Lake
+	Staging area.
+	Contains structured and unstructured data
+	S3, google cloud storage
+Data Warehouse
+	Structured and cleaned data
+	For analytics
+
+Data lake house:
+	Combo of Data lake and Data warehouse
+	Ice Berg, Delta lake
+
+REST
+	Representational State Transfer
+	Client asks from Server, Server responds
+	It is stateless
+	Gives too much or tool less data
+
+SOAP	
+	Simple Object Access Protocol
+	Formal method 
+	In xml format
+	Protocol Independent--http,https,smtp
+	Banks, Govt system use SOAP
+	Gurateed delivery
+
+RPC
+	
+gRPC	Speed is better than other
+	Uses protobuff
+	Uses http2
+	Bidirectional streaming
+
+
+Graph QL	You ask and get exactly you want
+		real time subscription
+		Git hub built on GraphQL
+
+Webhook		Notifies when event occurs	
+		Instead of you asking when event occurred, server tell s you when event occurs.
+No polling.
+
+Web socket:	permananet phone line bw app and server.
+		Handshake is done before and conn is opened.
+		persistent 2 way comm line
+
+webRTC		Web real time comm
+		powers video call, screen share
+		No server in middle to process the comm
+		Uses adaptive bitrate streaming
+
+
+API security//Cyber attack protection
+1.	API rate limit-per IP
+	
+2.	CORS	Cross Origin Resource Sharing
+		Limits which domain can reach out to server
+3.	SQK & No SQL Injection:	When user and password is included in the script.
+	Prevent: Parametrised Queries
+4.	Firewall:	Detects malicious traffic from total traffic
+5.	VPNs:	APIs within VPN can only accessed.
+6.	CSRF:	Cross site req forgery:
+		These are tokens used for authentication of users.
+7.	XSS:	Cross Site Scripting
+		Injecting scripts into web pages
+
+
+======
+website request
+	convert email and password to json
+	convert json to binary
+	Data Tx  cud be electrical(thru wire) or light(wireless) signals depending on 0 or 1.
+
+
+Data transfer from Laptop to Modem(wireless) is through radio waves(light waves).
+Now if it is http: then using a device between Laptop and Modem the Binary data can be extracted and converted to plain data.
+Thus ur user password can be hacked.
+
+With https: It is not possible
+Https secure it through encryption. Encrypt Also---AES 256
+Data can be decrypted thru the same key
+
+So binary can be converted to encrypted form.
+
+If key is sent to server along with encrypted key to the Rx.
+Hacker can decrypt it using the same key.
+
+Above is Symmetric Encryption
+	Same key is used
+
+Asymmetric Encryp
+	Same key i not used for encrypt or decry
+	Public Key at Tx and Pvt Key for Rx or vice versa
+
+
+Certificate Authority
+	3rd party trusted by browser.
+It has public key(accessible to all) and Pvt key(only with CA)
+
+Server sends public key to CA.
+CA builds certificate
+CA uses public key by Server and encrypt it with CA Pvt Key.
+So CA sends certificate to the client.
+
+
+Chain of Trust
+Pvt key of CA shud be secure
